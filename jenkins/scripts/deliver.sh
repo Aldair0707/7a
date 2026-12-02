@@ -2,5 +2,7 @@
 
 set -euo pipefail
 
-echo 'Resultados del Programa 7 (pruebas 1–4).'
-java -jar target/program-7a-1.0-SNAPSHOT.jar --jenkins
+TEST_NUMBER=4
+
+echo "Resultado del Programa 7 (Test ${TEST_NUMBER})."
+java -jar target/program-7a-1.0-SNAPSHOT.jar --test "${TEST_NUMBER}"
