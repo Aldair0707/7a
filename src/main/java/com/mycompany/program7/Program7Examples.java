@@ -17,24 +17,24 @@ final class Program7Examples {
      * Personal history estimates for Programs 2a, 3a, 5a, and 6a.
      * Program 2a's proxy is assumed equal to its recorded 260 LOC because no
      * separate estimate is visible. Program 3a records 500 estimated LOC and
-     * 512 actual LOC. Programs 5a and 6a use source LOC counted with the
-     * workspace's logical-LOC counter and the 3a estimate/actual ratio.
+     * 512 actual LOC. Programs 5a and 6a use production-source logical LOC
+     * (tests excluded): 227 and 103. Their estimated proxy LOC are rounded to
+     * whole lines using the 3a estimate/actual ratio.
      */
     private static final double[] PERSONAL_ESTIMATED_PROXY_SIZE = {
-        260.0, 500.0, 227.0 * 500.0 / 512.0, 85.0 * 500.0 / 512.0
+        260.0, 500.0, 222.0, 101.0
     };
-    private static final double[] PERSONAL_ACTUAL_SIZE = {260.0, 512.0, 227.0, 85.0};
+    private static final double[] PERSONAL_ACTUAL_SIZE = {260.0, 512.0, 227.0, 103.0};
 
     /*
-     * The 5a/6a time values are estimates: historical productivity from 2a/3a
-     * plus the two additional hours the user recalled for each project.
+     * Times for 5a and 6a were supplied by the user. The 2a and 3a times are
+     * retained from the historical data.
      */
-    private static final double HISTORICAL_PRODUCTIVITY = (260.0 + 512.0) / (8.5 + 13.0);
     private static final double[] PERSONAL_ESTIMATED_HOURS = {
         8.5,
         13.0,
-        227.0 / HISTORICAL_PRODUCTIVITY + 2.0,
-        85.0 / HISTORICAL_PRODUCTIVITY + 2.0
+        16.0,
+        17.0
     };
     private static final double PROGRAM_7_ESTIMATED_PROXY_SIZE = 221.0;
 
@@ -59,7 +59,7 @@ final class Program7Examples {
                     PERSONAL_ACTUAL_SIZE,
                     PROGRAM_7_ESTIMATED_PROXY_SIZE);
             case 4 -> new Example(
-                    "Test 4: tamaño proxy estimado frente a horas de 2a, 3a, 5a y 6a (5a/6a estimadas)",
+                    "Test 4: tamaño proxy estimado frente a horas de 2a, 3a, 5a y 6a",
                     PERSONAL_ESTIMATED_PROXY_SIZE,
                     PERSONAL_ESTIMATED_HOURS,
                     PROGRAM_7_ESTIMATED_PROXY_SIZE);

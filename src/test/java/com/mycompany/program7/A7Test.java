@@ -51,30 +51,30 @@ class A7Test {
     void testThreeUsesProgramsTwoThreeFiveAndSixSizeData() {
         assertMatchesReference(
                 3,
-                0.999845942,
-                0.999691908,
-                1.54057743e-4,
-                -1.673593547,
-                1.024426768,
-                224.724722105,
-                5.973843182,
-                230.698565287,
-                218.750878923);
+                0.999848675,
+                0.999697372,
+                1.51325443e-4,
+                -2.248557912,
+                1.025848783,
+                224.464023061,
+                5.730909003,
+                230.194932065,
+                218.733114058);
     }
 
     @Test
     void testFourUsesProgramsTwoThreeFiveAndSixTimeData() {
         assertMatchesReference(
                 4,
-                0.989736704,
-                0.979578743,
-                1.02632963e-2,
-                3.187621921,
-                0.020136079,
-                7.637695354,
-                0.965744892,
-                8.603440246,
-                6.671950462);
+                -0.405870980,
+                0.164731252,
+                5.94129020e-1,
+                16.133132708,
+                -0.009263648,
+                14.085866490,
+                6.697721095,
+                20.783587585,
+                7.388145396);
     }
 
     @Test
@@ -138,7 +138,7 @@ class A7Test {
     void jenkinsModePrintsAllFourReportsAndTheRequiredMetrics() {
         String report = runApp(new String[] {"--jenkins"}, "").stdout;
         assertEquals(4, report.lines().filter(line -> line.startsWith("=== Test ")).count());
-        assertTrue(report.contains("5a/6a estimadas"));
+        assertTrue(report.contains("horas de 2a, 3a, 5a y 6a"));
         assertFalse(report.contains("pendientes"));
         assertTrue(report.contains("r(x,y) = "));
         assertTrue(report.contains("Área de cola = "));
