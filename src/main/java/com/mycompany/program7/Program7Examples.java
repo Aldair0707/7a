@@ -17,14 +17,14 @@ final class Program7Examples {
      * Personal history estimates for Programs 2a, 3a, 5a, and 6a.
      * Program 2a's proxy is assumed equal to its recorded 260 LOC because no
      * separate estimate is visible. Program 3a records 500 estimated LOC and
-     * 512 actual LOC. Programs 5a and 6a use production-source logical LOC
-     * (tests excluded): 227 and 103. Their estimated proxy LOC are rounded to
-     * whole lines using the 3a estimate/actual ratio.
+     * 512 actual LOC. Programs 5a and 6a count all Java logical LOC, including
+     * JUnit tests: 344 and 182. Their estimated proxy LOC are rounded to whole
+     * lines using the 3a estimate/actual ratio.
      */
     private static final double[] PERSONAL_ESTIMATED_PROXY_SIZE = {
-        260.0, 500.0, 222.0, 101.0
+        260.0, 500.0, 336.0, 178.0
     };
-    private static final double[] PERSONAL_ACTUAL_SIZE = {260.0, 512.0, 227.0, 103.0};
+    private static final double[] PERSONAL_ACTUAL_SIZE = {260.0, 512.0, 344.0, 182.0};
 
     /*
      * Times for 5a and 6a were supplied by the user. The 2a and 3a times are
@@ -36,7 +36,8 @@ final class Program7Examples {
         16.0,
         17.0
     };
-    private static final double PROGRAM_7_ESTIMATED_PROXY_SIZE = 221.0;
+    // Program 7's estimate also includes its 90 logical LOC of JUnit tests.
+    private static final double PROGRAM_7_ESTIMATED_PROXY_SIZE = 313.0;
 
     private Program7Examples() {
     }
@@ -54,12 +55,12 @@ final class Program7Examples {
                     ACTUAL_DEVELOPMENT_HOURS,
                     386.0);
             case 3 -> new Example(
-                    "Test 3: tamaño proxy estimado frente a tamaño real de 2a, 3a, 5a y 6a",
+                    "Test 3: tamaño proxy estimado frente a LOC totales (código y pruebas) de 2a, 3a, 5a y 6a",
                     PERSONAL_ESTIMATED_PROXY_SIZE,
                     PERSONAL_ACTUAL_SIZE,
                     PROGRAM_7_ESTIMATED_PROXY_SIZE);
             case 4 -> new Example(
-                    "Test 4: tamaño proxy estimado frente a horas de 2a, 3a, 5a y 6a",
+                    "Test 4: tamaño proxy (incluye pruebas) frente a horas de 2a, 3a, 5a y 6a",
                     PERSONAL_ESTIMATED_PROXY_SIZE,
                     PERSONAL_ESTIMATED_HOURS,
                     PROGRAM_7_ESTIMATED_PROXY_SIZE);
