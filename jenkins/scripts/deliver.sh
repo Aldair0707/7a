@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-TEST_NUMBER=4
+TEST_NUMBER=1
 
 echo "Resultado del Programa 7 (Test ${TEST_NUMBER})."
 java -jar target/program-7a-1.0-SNAPSHOT.jar --test "${TEST_NUMBER}"
