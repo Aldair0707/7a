@@ -22,7 +22,7 @@ final class Program7Examples {
      * lines using the 3a estimate/actual ratio.
      */
     private static final double[] PERSONAL_ESTIMATED_PROXY_SIZE = {
-        260.0, 500.0, 336.0, 178.0
+        260.0, 500.0, 400.0, 200.0
     };
     private static final double[] PERSONAL_ACTUAL_SIZE = {260.0, 512.0, 344.0, 182.0};
 
